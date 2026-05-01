@@ -1,57 +1,209 @@
-<h2 class="sr-only">Interactive squares and cubes explorer for primary school students</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squares & Cubes — Coach John's Math Tools</title>
 <style>
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-*{box-sizing:border-box;margin:0;padding:0}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tbtn{flex:1;padding:10px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:15px;font-weight:500;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);font-family:var(--font-sans);transition:all 0.15s}
-.tbtn.on{border:2px solid #7F77DD;color:#7F77DD;background:var(--color-background-primary)}
-.tbtn:hover:not(.on){background:var(--color-background-secondary)}
-.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px 22px}
-.bign{font-size:60px;font-weight:500;color:var(--color-text-primary);line-height:1;text-align:center;margin-bottom:4px}
-.sub{text-align:center;font-size:13px;color:var(--color-text-tertiary);margin-bottom:10px}
-.rlabs{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-tertiary);margin-top:3px}
-.gw{display:flex;justify-content:center;align-items:center;min-height:90px;margin:16px 0 12px}
-#sq-grid{display:grid;gap:3px}
-.cell{border-radius:3px}
-#cb-canvas{width:100%;height:290px;border-radius:var(--border-radius-md);display:block;background:var(--color-background-secondary)}
-.eqbox{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px;text-align:center;margin-top:14px}
-.eqmain{font-size:22px;font-weight:500;color:var(--color-text-primary)}
-.eqalt{font-size:17px;color:#7F77DD;margin-top:5px;font-weight:500}
-.eqw{font-size:13px;color:var(--color-text-tertiary);margin-top:4px}
-.tip{font-size:13px;color:var(--color-text-secondary);margin-top:12px;padding:10px 14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:3px solid #7F77DD;line-height:1.5}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; color: #222; overflow-x: hidden; }
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  padding: 0;
+}
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-logo img {
+  height: 64px;
+  width: auto;
+  display: block;
+  border-radius: 4px;
+}
+.header-center { flex: 1; text-align: center; }
+.header-center h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; line-height: 1.2; color: white; }
+.header-center .tagline { font-size: 0.85rem; opacity: 0.88; margin-top: 4px; }
+.header-center .site-link a {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: inline-block;
+  text-decoration: underline;
+}
+.header-contact {
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+.header-contact a { color: rgba(255,255,255,0.85); text-decoration: none; }
+.contact-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+@media (max-width: 600px) {
+  .header-main { padding: 12px 16px; justify-content: center; text-align: center; gap: 10px; }
+  .header-logo img { height: 48px; }
+  .header-center h1 { font-size: 1.15rem; }
+  .header-center .tagline { font-size: 0.78rem; }
+  .header-contact { text-align: center; white-space: normal; font-size: 0.72rem; }
+}
+
+/* ── Main layout ── */
+.wrap { max-width: 580px; margin: 0 auto; padding: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tbtn {
+  flex: 1;
+  padding: 12px 8px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: white;
+  color: #555;
+  font-family: inherit;
+  transition: all 0.15s;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.tbtn.on { border: 2px solid #7F77DD; color: #7F77DD; background: white; font-weight: 700; }
+.tbtn:hover:not(.on) { background: #f1f3f8; }
+
+/* ── Card ── */
+.card { background: white; border: 1px solid #e0e4f0; border-radius: 16px; padding: 20px; }
+
+.bign { font-size: 56px; font-weight: 500; color: #222; line-height: 1; text-align: center; margin-bottom: 4px; }
+.sub { text-align: center; font-size: 13px; color: #888; margin-bottom: 14px; }
+
+/* ── +/- stepper ── */
+.stepper { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 6px; }
+.stepper-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #7F77DD;
+  background: white;
+  color: #7F77DD;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+.stepper-btn:active { background: #7F77DD; color: white; }
+.stepper-val { font-size: 22px; font-weight: 700; min-width: 36px; text-align: center; color: #7F77DD; }
+.stepper-range { font-size: 12px; color: #aaa; text-align: center; margin-bottom: 10px; }
+
+.gw { display: flex; justify-content: center; align-items: center; min-height: 80px; margin: 12px 0; }
+#sq-grid { display: grid; gap: 3px; }
+.cell { border-radius: 3px; }
+
+#cb-canvas { width: 100%; height: 260px; border-radius: 12px; display: block; background: #f1f3f8; }
+
+.eqbox { background: #f5f6fb; border-radius: 12px; padding: 14px; text-align: center; margin-top: 14px; }
+.eqmain { font-size: 22px; font-weight: 500; color: #222; }
+.eqalt { font-size: 17px; color: #7F77DD; margin-top: 5px; font-weight: 500; }
+.eqw { font-size: 13px; color: #888; margin-top: 4px; }
+
+.tip {
+  font-size: 13px; color: #555; margin-top: 12px; padding: 10px 14px;
+  background: #f5f6fb; border-radius: 10px; border-left: 3px solid #7F77DD; line-height: 1.5;
+}
+
+@media (max-width: 400px) {
+  #cb-canvas { height: 200px; }
+  .stepper-btn { width: 46px; height: 46px; font-size: 22px; }
+  .eqmain { font-size: 18px; }
+}
 </style>
+</head>
+<body>
 
-<div class="tabs">
-  <button class="tbtn on" id="btn-sq" onclick="tab('sq')">Square &amp; square root</button>
-  <button class="tbtn" id="btn-cb" onclick="tab('cb')">Cube &amp; cube root</button>
-</div>
-
-<div id="pane-sq" class="card">
-  <div class="bign" id="sq-n">3</div>
-  <div class="sub">move the slider to change the number</div>
-  <input type="range" min="1" max="15" value="3" step="1" id="sq-sl" oninput="updSq(+this.value)" style="width:100%">
-  <div class="rlabs"><span>1</span><span>15</span></div>
-  <div class="gw"><div id="sq-grid"></div></div>
-  <div class="eqbox">
-    <div class="eqmain" id="sq-em">3² = 9</div>
-    <div class="eqalt" id="sq-ea">√9 = 3</div>
-    <div class="eqw" id="sq-ew">3 rows × 3 columns = 9 small squares</div>
+<header>
+  <div class="header-main">
+    <a href="https://www.learningoutofthebox.org" target="_blank" rel="noopener">
+      <img src="https://www.learningoutofthebox.org/wp-content/uploads/2021/04/website-header-logo-1_762a83d8fbae3135d9cf25c10506b73c-min.jpg" alt="Learning Out of the Box logo">
+    </a>
+    <div class="header-center">
+      <h1>Coach John's Math Tools</h1>
+      <div class="tagline">for primary school maths</div>
+      <div class="site-link"><a href="https://www.learningoutofthebox.org" target="_blank" rel="noopener">www.learningoutofthebox.org</a></div>
+    </div>
+    <div class="header-contact">
+      <div class="contact-label">Contact Us</div>
+      <div>📱 <a href="https://wa.me/6585037519">WhatsApp +65 8503 7519</a></div>
+      <div>✉️ <a href="mailto:admin@learningoutofthebox.org">admin@learningoutofthebox.org</a></div>
+    </div>
   </div>
-  <div class="tip">A square number fills a perfect square shape — that is why it is called a "square number"!</div>
-</div>
+</header>
 
-<div id="pane-cb" class="card" style="display:none">
-  <div class="bign" id="cb-n">3</div>
-  <div class="sub">move the slider to change the number</div>
-  <input type="range" min="1" max="6" value="3" step="1" id="cb-sl" oninput="updCb(+this.value)" style="width:100%">
-  <div class="rlabs"><span>1</span><span>6</span></div>
-  <canvas id="cb-canvas"></canvas>
-  <div class="eqbox">
-    <div class="eqmain" id="cb-em">3³ = 27</div>
-    <div class="eqalt" id="cb-ea">∛27 = 3</div>
-    <div class="eqw" id="cb-ew">3 layers × 3 rows × 3 columns = 27 small cubes</div>
+<h2 class="sr-only">Interactive squares and cubes explorer for primary school students</h2>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tbtn on" id="btn-sq" onclick="tab('sq')">Square &amp; square root</button>
+    <button class="tbtn" id="btn-cb" onclick="tab('cb')">Cube &amp; cube root</button>
   </div>
-  <div class="tip">A cube number fills a perfect 3D cube shape — count the small cubes inside to find the cube number!</div>
+
+  <!-- Squares pane -->
+  <div id="pane-sq" class="card">
+    <div class="bign" id="sq-n">3</div>
+    <div class="sub">tap + or − to change the number</div>
+    <div class="stepper">
+      <button class="stepper-btn" onclick="stepSq(-1)">−</button>
+      <span class="stepper-val" id="sq-val">3</span>
+      <button class="stepper-btn" onclick="stepSq(1)">+</button>
+    </div>
+    <div class="stepper-range">1 – 15</div>
+    <div class="gw"><div id="sq-grid"></div></div>
+    <div class="eqbox">
+      <div class="eqmain" id="sq-em">3² = 9</div>
+      <div class="eqalt" id="sq-ea">√9 = 3</div>
+      <div class="eqw" id="sq-ew">3 rows × 3 columns = 9 small squares</div>
+    </div>
+    <div class="tip">A square number fills a perfect square shape — that is why it is called a "square number"!</div>
+  </div>
+
+  <!-- Cubes pane -->
+  <div id="pane-cb" class="card" style="display:none">
+    <div class="bign" id="cb-n">3</div>
+    <div class="sub">tap + or − to change the number</div>
+    <div class="stepper">
+      <button class="stepper-btn" onclick="stepCb(-1)">−</button>
+      <span class="stepper-val" id="cb-val">3</span>
+      <button class="stepper-btn" onclick="stepCb(1)">+</button>
+    </div>
+    <div class="stepper-range">1 – 6</div>
+    <canvas id="cb-canvas"></canvas>
+    <div class="eqbox">
+      <div class="eqmain" id="cb-em">3³ = 27</div>
+      <div class="eqalt" id="cb-ea">∛27 = 3</div>
+      <div class="eqw" id="cb-ew">3 layers × 3 rows × 3 columns = 27 small cubes</div>
+    </div>
+    <div class="tip">A cube number fills a perfect 3D cube shape — count the small cubes inside to find the cube number!</div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -59,10 +211,14 @@
 const RCOLS=['#D85A30','#378ADD','#1D9E75','#BA7517','#7F77DD','#D4537E','#E24B4A','#639922','#185FA5','#0F6E56','#985FA5','#3B6D11'];
 const LCOLS=[0xD85A30,0x378ADD,0x1D9E75,0xBA7517,0x7F77DD,0xD4537E];
 
-function cs(n){return n<=4?40:n<=6?32:n<=8?26:n<=10?21:n<=12?17:14}
+let sqN=3, cbN=3;
+
+function cs(n){ return n<=4?40:n<=6?32:n<=8?26:n<=10?21:n<=12?17:14; }
 
 function updSq(n){
+  sqN=n;
   document.getElementById('sq-n').textContent=n;
+  document.getElementById('sq-val').textContent=n;
   document.getElementById('sq-em').textContent=n+'² = '+(n*n);
   document.getElementById('sq-ea').textContent='√'+(n*n)+' = '+n;
   document.getElementById('sq-ew').textContent=n+' rows × '+n+' columns = '+(n*n)+' small squares';
@@ -79,12 +235,13 @@ function updSq(n){
     }
   }
 }
+function stepSq(d){ updSq(Math.min(15, Math.max(1, sqN+d))); }
 
-let sc,cam,rend,grp,geo,mats=[],cbReady=false,curN=3;
+let sc,cam,rend,grp,geo,mats=[],cbReady=false;
 
 function initThree(){
   const cv=document.getElementById('cb-canvas');
-  const W=cv.clientWidth||540,H=290;
+  const W=cv.clientWidth||340, H=cv.clientHeight||260;
   sc=new THREE.Scene();
   cam=new THREE.PerspectiveCamera(45,W/H,0.1,500);
   rend=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -95,14 +252,18 @@ function initThree(){
   const d1=new THREE.DirectionalLight(0xffffff,0.9); d1.position.set(8,10,8); sc.add(d1);
   const d2=new THREE.DirectionalLight(0x8899ff,0.35); d2.position.set(-5,-3,-5); sc.add(d2);
   grp=new THREE.Group(); sc.add(grp);
-  buildCubes(curN);
-  (function loop(){requestAnimationFrame(loop);grp.rotation.y+=0.01;rend.render(sc,cam);})();
+  buildCubes(cbN);
+  (function loop(){ requestAnimationFrame(loop); grp.rotation.y+=0.01; rend.render(sc,cam); })();
+  window.addEventListener('resize',()=>{
+    const W2=cv.clientWidth, H2=cv.clientHeight;
+    rend.setSize(W2,H2); cam.aspect=W2/H2; cam.updateProjectionMatrix();
+  });
 }
 
 function buildCubes(n){
-  if(!sc)return;
-  while(grp.children.length)grp.remove(grp.children[0]);
-  if(geo)geo.dispose();
+  if(!sc) return;
+  while(grp.children.length) grp.remove(grp.children[0]);
+  if(geo) geo.dispose();
   mats.forEach(m=>m.dispose()); mats=[];
   geo=new THREE.BoxGeometry(0.87,0.87,0.87);
   const lm=Array.from({length:Math.min(n,LCOLS.length)},(_,i)=>{
@@ -115,25 +276,30 @@ function buildCubes(n){
   }
   const d=n*1.9+2.5; cam.position.set(d,d*0.7,d); cam.lookAt(0,0,0);
   grp.scale.setScalar(0.01); let p=0;
-  (function anim(){p=Math.min(1,p+0.07);grp.scale.setScalar(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(anim);})();
+  (function anim(){ p=Math.min(1,p+0.07); grp.scale.setScalar(1-Math.pow(1-p,3)); if(p<1) requestAnimationFrame(anim); })();
 }
 
 function updCb(n){
-  curN=n;
+  cbN=n;
   document.getElementById('cb-n').textContent=n;
+  document.getElementById('cb-val').textContent=n;
   document.getElementById('cb-em').textContent=n+'³ = '+(n**3);
   document.getElementById('cb-ea').textContent='∛'+(n**3)+' = '+n;
   document.getElementById('cb-ew').textContent=n+' layers × '+n+' rows × '+n+' columns = '+(n**3)+' small cubes';
-  if(cbReady)buildCubes(n);
+  if(cbReady) buildCubes(n);
 }
+function stepCb(d){ updCb(Math.min(6, Math.max(1, cbN+d))); }
 
 function tab(t){
   document.getElementById('pane-sq').style.display=t==='sq'?'block':'none';
   document.getElementById('pane-cb').style.display=t==='cb'?'block':'none';
   document.getElementById('btn-sq').className='tbtn'+(t==='sq'?' on':'');
   document.getElementById('btn-cb').className='tbtn'+(t==='cb'?' on':'');
-  if(t==='cb'&&!cbReady){cbReady=true;requestAnimationFrame(()=>initThree());}
+  if(t==='cb'&&!cbReady){ cbReady=true; requestAnimationFrame(()=>initThree()); }
 }
 
 updSq(3);
+updCb(3);
 </script>
+</body>
+</html>
